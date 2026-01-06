@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinBot - Financial Metrics Guide</title>
+    <meta name="description" content="An educational chatbot to help you understand financial metrics like MRR, CAC, LTV, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📊</span>
+                    <h1>FinBot</h1>
+                </div>
+                <p class="tagline">Your Financial Metrics Guide</p>
+            </div>
+            <button class="clear-btn" onclick="clearChat()" title="Start new conversation">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Chat Container -->
+        <main class="chat-container">
+            <div class="messages" id="messages">
+                <!-- Welcome message -->
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p>Hi! I'm <strong>FinBot</strong>, your friendly financial metrics guide. 📊</p>
+                            <p>Ask me anything about business metrics like MRR, CAC, LTV, runway, and more!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestion Chips -->
+            <div class="suggestions" id="suggestions">
+                <div class="suggestion-chip" onclick="sendSuggestion(this)">What is MRR?</div>
+                <div class="suggestion-chip" onclick="sendSuggestion(this)">How do I calculate CAC?</div>
+                <div class="suggestion-chip" onclick="sendSuggestion(this)">What's a good LTV:CAC ratio?</div>
+                <div class="suggestion-chip" onclick="sendSuggestion(this)">Explain burn rate</div>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area">
+            <form class="input-form" onsubmit="sendMessage(event)">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Ask about a financial metric..." 
+                    autocomplete="off"
+                    aria-label="Message input"
+                >
+                <button type="submit" class="send-btn" aria-label="Send message">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13"/>
+                    </svg>
+                </button>
+            </form>
+        </footer>
+    </div>
+
+    <!-- Markdown parsing library -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
